@@ -1,4 +1,3 @@
-## Fields and Domains
 
 Index ranges are represented by topos instances subclassing the `Domain` base class. The `Field` functor then maps any domain `D` to a tensor type 
 `Field(D)` wrapping 1D-torch vectors of length `D.size`:
