@@ -1,3 +1,11 @@
+[hypergraph]:  https://en.wikipedia.org/wiki/Hypergraph
+[nerve]:       https://en.wikipedia.org/wiki/Nerve_(category_theory)
+[divergence]:  https://en.wikipedia.org/wiki/Divergence
+[sheaf]:       https://en.wikipedia.org/wiki/Sheaf_(mathematics)
+[dependent product]:https://en.wikipedia.org/wiki/Dependent_type#Pi_type
+[dependent sum]:https://en.wikipedia.org/wiki/Dependent_type#Sigma_type
+[hopfield]:https://en.wikipedia.org/wiki/Hopfield_network
+[ising]: https://en.wikipedia.org/wiki/Ising_model 
 
 ## Sheaves
 
@@ -12,7 +20,7 @@ A trivial sheaf, i.e. with a point above each key, is constructed by default. No
 ```py
 from topos import Sheaf
 
-#--- Sheaf(keys, functor=None) : equivalent forms ---
+#--- Equivalent constructors --- 
 F = Sheaf({'ij': [3, 3], 'i': [3], 'j': [3]})
 F = Sheaf(['ij', 'i', 'j'], lambda k: [k] * len(k))
 F = Sheaf(['ij', 'i', 'j'], [[3, 3], [3], [3]])
