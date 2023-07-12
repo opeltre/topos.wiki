@@ -9,10 +9,12 @@ from topos import Domain, Field
 
 #--- Domain with keys [0, ..., n-1]
 D = Domain(list(range(n)))
-#--- Tensor type of shape [n] ---
+
+#--- Field type holding tensors of shape [n] ---
 FD = Field(D)  
-#--- Fields wrap torch tensors ---
+
+#--- Wrap/unwrap torch tensors ---
 x  = FD(torch.zeros([n]))
-True == isinstance(x.data, torch.Tensor)
+isinstance(x.data, torch.Tensor) == True
 ```
 A field instance `x = D.field(data)` can be created from any numerical data of the appropriate size. Note that `D` also provides with common fields constructors such as `D.zeros(), D.ones(), D.randn()`, etc.
