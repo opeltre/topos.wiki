@@ -28,36 +28,22 @@ The type constructor $F : K \to {\tt Domain}$ may be given as a dictionary of sh
 ```py
 """ Sheaf creation """
  
-K = ['a', 'b', 'a-b']
-FK = [[2], [2], [2-2]] 
+K = ['i', 'j', 'ij']
+FK = [[3], [3], [3-3]] 
 
 #--- Equivalent constructors ---
 F = topos.Sheaf(K, FK)
 F = topos.Sheaf({a: Fa for a, Fa in zip(K, FK)})
-F = topos.Sheaf(K, lambda key : [2] * len(key.split('-')))
+F = topos.Sheaf(K, lambda key : [3] * len(key))
 ```
-
 This means that points of $F(K)$ are key-value pairs
 $({\tt a}, x_{\tt a})$ for ${\tt a}$ in a set of keys $K$ and $x_{\tt a}$ in the finite set $F_{\tt a}$.
-A trivial sheaf, i.e. with a point above each key, is constructed by default. No categorical structure is assumed on $K$ so that one may create a non-trivial `Sheaf` instance by supplying shapes above each key by a list of shapes, a callable, or aggregate keys and shapes in a dictionnary. 
-```py
-from topos import Sheaf
+A sheaf with scalar coefficients, i.e. with a point above each key, called trivial) is constructed by default. 
 
-#--- Equivalent constructors --- 
-F = Sheaf({'ij': [3, 3], 'i': [3], 'j': [3]})
-F = Sheaf(['ij', 'i', 'j'], lambda k: [k] * len(k))
-F = Sheaf(['ij', 'i', 'j'], [[3, 3], [3], [3]])
-```
-
-The cardinal `F.size` of a sheaf instance `F` can be computed as:
-```py
-F.size = sum(F(a).size for a in F.keys)
-       = sum(Fa.size for Fa in F.fibers)
-```
-The corresponding index map for `Field(F)` instances 
-can be conveniently visualized by calling `F.range()`:
-
-```py
+In the above forms, the `Sheaf` instance will store a dictionary `F.idx` and two lists `F.begin`, `F.sizes` 
+allowing to retrieve the the index range of any key, i.e. pointers inside the 1D `torch.Tensor` held in `Field(F)` instances. 
+This index map is conveniently visualised by a call to `F.range()`: 
+```py 
 >>> F.range()
 Field Ω :  ij :        [[0, 1, 2],
                         [3, 4, 5],
@@ -65,6 +51,12 @@ Field Ω :  ij :        [[0, 1, 2],
            i :        [ 9, 10, 11]
            j :        [12, 13, 14]
 ```
+
+Letting `i = F.idx[a]`, the local index range of a key `a` is retrieved from `F.begin[i]` and `F.sizes[i]`. 
+Because dictionary lookup is orders of magnitudes slower than list lookup, such sheaf instances are not meant for large sizes. 
+`Graph` instances instead stack keys in `torch.LongTensor` attributes. 
+
+
 ## (Hyper)graphs
 
 The `Graph` class (which should be called [Hypergraph][hypergraph]) 
@@ -156,7 +148,7 @@ Field K[1] : ...
 
 ## Nerves 
 
-![nerve](assets/img/nerve.png)
+![nerve](https://github.com/opeltre/topos.wiki/assets/img/nerve.png)
 
 Nerve instance both leverage on the simplicial structure of `Complex` instances on the partial order structure of the underlying `Hypergraph` instance. 
 
