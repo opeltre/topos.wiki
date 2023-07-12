@@ -7,15 +7,38 @@
 [hopfield]:https://en.wikipedia.org/wiki/Hopfield_network
 [ising]: https://en.wikipedia.org/wiki/Ising_model 
 
+## Domain 
+
+The base `Domain` class describes a 1 dimensional size, 
+and its `Field` simply holds Pytorch vectors. 
+
+```py
+>>> D = Domain(6)
+>>> x = D.range()
+Field D : [0, 1, 2, 3, 4, 5]
+```
 ## Sheaves
 
-The `Sheaf` class is a generic base class representing finite 
-domains defined as a [dependent sum] type:
+The `Sheaf` class is a generic base class for finite 
+domains defined as a [dependent sum] type (i.e. a disjoint union):
 
 $$ F(K) = \bigsqcup_{a \in K} F_a $$
 
-i.e. points of $F(K)$ are key-value pairs
-$(a, x_a)$ for $a$ in a set of keys $K$ and $x_a$ in the finite set $F_a$.
+The type constructor $F : K \to {\tt Domain}$ may be given as a dictionary of shapes, a list, a lambda function... 
+```py
+""" Sheaf creation """
+ 
+K = ['a', 'b', 'a-b']
+FK = [[2], [2], [2-2]] 
+
+#--- Equivalent constructors ---
+F = topos.Sheaf(K, FK)
+F = topos.Sheaf({a: Fa for a, Fa in zip(K, FK)})
+F = topos.Sheaf(K, lambda key : [2] * len(key.split('-')))
+```
+
+This means that points of $F(K)$ are key-value pairs
+$({\tt a}, x_{\tt a})$ for ${\tt a}$ in a set of keys $K$ and $x_{\tt a}$ in the finite set $F_{\tt a}$.
 A trivial sheaf, i.e. with a point above each key, is constructed by default. No categorical structure is assumed on $K$ so that one may create a non-trivial `Sheaf` instance by supplying shapes above each key by a list of shapes, a callable, or aggregate keys and shapes in a dictionnary. 
 ```py
 from topos import Sheaf
