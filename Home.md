@@ -3,7 +3,6 @@ Welcome to the topos wiki!
 These pages describe the main data structures handled by [topos](https://github.com/opeltre/topos). 
 
 - [Quickstart](quickstart)
-- [Field and Domain instances](Fields_and_Domains)
 - [Domains in the `base` module](Domains_in_base)
 - [Operations on fields](Field_operations)
 
