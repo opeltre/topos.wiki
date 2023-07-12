@@ -148,7 +148,7 @@ Field K[1] : ...
 
 ## Nerves 
 
-![nerve](https://github.com/opeltre/topos/assets/img/nerve.png)
+![nerve](https://github.com/opeltre/topos/assets/25120542/f05b9108-a1cf-4126-b051-4b9910a9c584)
 
 Nerve instance both leverage on the simplicial structure of `Complex` instances on the partial order structure of the underlying `Hypergraph` instance. 
 
