@@ -1,32 +1,43 @@
 # Fields and Domains 
 
-Index ranges are represented by topos instances subclassing the `Domain` base class. 
+In topos, index ranges are represented by instances of the `Domain` base class, 
+which may be thought of as a type of admissible keys. 
 
-The `Field` functor then maps a domain `D` to the tensor type `Field(D)`, which wraps (batched) 1D-torch vectors of length `D.size`.
+The `Field` [functor](https://wikipedia.org/wiki/functor_(functional_programming))
+then assigns to any domain $D$ to the tensor type `Field(D)` representing the algebra 
+$\mathbb{R}^D$ of functions on $D$. 
+
+Internally, `Field(D)` instances simply hold a 1D-torch vector of length `D.size`. 
+A field instance can be created from any numerical data of the appropriate size, 
+by calling `x = Field(D)(data)` or the equivalent form `x = D.field(data)`.
+Domains also provide common constructors such as `D.zeros(), D.ones(), D.randn()`...
 
 ```py
 """ Field and Domain instances """
 from topos import Domain, Field
 
+
 #--- Domain with keys [0, ..., n-1]
-D = Domain(list(range(n)))
+n = 12
+Dn = Domain(n)
+
+#--- Field creation 
+a, b = Dn.randn(), Dn.ones()
 
 #--- Field type holding tensors of shape [n] ---
-Field_D = Field(D)  
+Rn = Field(Dn)  
 
 #--- Wrap/unwrap torch tensors ---
-x  = Field_D(torch.zeros([n]))
+x  = Rn(torch.zeros([n]))
 isinstance(x.data, torch.Tensor) == True
 ```
-A field instance `x = D.field(data)` can be created from any numerical data of the appropriate size. Note that `D` also provides with common fields constructors such as `D.zeros(), D.ones(), D.randn()`, etc.
+The purpose of `topos` is to describe functions over structured sets of keys. These domains are generally thought of as 
+[sheaves](https://wikipedia.org/wiki/sheaves) of finite sets over a discrete base. 
 
 # Sheaves and Functors
 
-The purpose of `topos` is to describe fields of values over structured set of keys. They are generally thought of as 
-[sheaves](https://wikipedia.org/wiki/sheaves) of finite sets over a discrete base. 
-
 A `Sheaf` instance encodes a mapping $F : K \to {\tt Shape}$ from domain keys to tensor shapes
-(for scalar coefficients , constant shape `[1]`). 
+(for scalar coefficients, F returns the constant shape `[1]`). 
 For every ${\tt a} \in K$, the shape $F({\tt a})$ describes a finite set of indices.
 
 The simplest (yet less efficient) examples of `Sheaf` instances can be constructed by 
