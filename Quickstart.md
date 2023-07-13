@@ -102,6 +102,8 @@ satisfying $\delta = d^*$, and $d^2 = d \circ d = 0$. The discrete Hodge laplaci
 
 $$ \Delta = d \delta + \delta d $$
 
+All these maps are internally stored as sparse torch matrices by topos, see `topos.Linear`. They in particular hold references 
+to their source and target domain. 
 ```py
 """ Simplicial Complex """
 
