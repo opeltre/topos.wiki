@@ -34,7 +34,7 @@ isinstance(v.data, torch.Tensor) == True
 Given an index map $\varphi : D \to D'$, the 
 _pullback_ $\varphi^* : \mathbb{R}^{D'} \to \mathbb{R}^D$ corresponds to tensor reindexing, 
 i.e. $\varphi^*v{\tt [i]}  = v{\tt [\varphi(i)]}$. Such operations are cached as sparse torch matrices by topos, 
-computed most efficiently when the index map $\varphi$ is able to map batches of indices. 
+computed most efficiently when the index map $\varphi$ is able to map batches of indices (see `Field.cofmap`).
 
 The purpose of `topos` is to describe functions over structured sets of keys. These domains are generally thought of as 
 [sheaves](https://wikipedia.org/wiki/sheaves) of finite sets over a discrete base. 
@@ -57,7 +57,7 @@ Field F :  0 :        [0, 1]
                          [6, 7]]
 ```
 
-Apart from caching a dictionnary from keys to 1D indices, the `Sheaf` base class does not really compute anything more useful, 
+Apart from caching a dictionnary from keys to 1D index ranges, the `Sheaf` base class does not really compute anything more useful, 
 because it does not assume any kind topological relationship between domain keys. 
 
 The following alternative form of its constructor is however important to understand how all of its subclasses behave. 
