@@ -6,7 +6,7 @@ These pages describe the main data structures handled by [topos](https://github.
 - [Domains in the `base` module](Base_module)
 - [Operations on fields](Field_operations)
 
-Fields represent functions $f \in \mathbb{R}^D$ on a discrete set of keys $D$, its domain.
+Fields represent functions $f \in \mathbb{R}^D$ on a discrete set of keys $D$, their domain.
 They interally wrap a 1D `torch.Tensor` instance, which can be moved to GPU.
 
 The situation gets interesting when $D$ represents a topological structure, e.g. a graph (or more generally, 
